@@ -800,31 +800,6 @@ footer{background:#17243a!important;color:#d9e1ed!important}
 #xp-toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#001E52;color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;z-index:200;display:none;box-shadow:0 6px 18px #0004;text-align:center;max-width:90vw}
 @media(max-width:760px){#exam-picker{margin:14px 10px;padding:16px 14px}#exam-picker .xp-btns{grid-template-columns:repeat(2,1fr)}#exam-picker .xp-btn span{font-size:20px}}
 </style>
-
-/* Daily Current Affairs: WhatsApp share + copy controls */
-#current-affairs .wa-bar{
-  display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
-  gap:12px;margin:20px 0 24px;padding:14px;
-  background:#f4f8fc;border:1px solid #dce7f2;border-radius:14px;
-}
-#current-affairs .wa-bar .wa-btn{
-  appearance:none;display:inline-flex;align-items:center;justify-content:center;
-  gap:8px;min-height:46px;padding:12px 20px;border:2px solid transparent;
-  border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;line-height:1.35;cursor:pointer;
-  text-align:center;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
-  box-shadow:0 3px 10px rgba(20,45,70,.10);
-}
-#current-affairs .wa-bar .wa-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,45,70,.16)}
-#current-affairs .wa-bar .wa-btn:focus-visible{outline:3px solid #f4b400;outline-offset:3px}
-#current-affairs .wa-bar .wa-btn.fill{background:#1fa855;color:#fff;border-color:#1fa855}
-#current-affairs .wa-bar .wa-btn.fill:hover{background:#168744}
-#current-affairs .wa-bar .wa-btn.line{background:#fff;color:#075e3b;border-color:#1fa855}
-#current-affairs .wa-bar .wa-btn.line:hover{background:#e9f8ef}
-@media(max-width:600px){
-  #current-affairs .wa-bar{display:grid;grid-template-columns:1fr;gap:10px;padding:12px}
-  #current-affairs .wa-bar .wa-btn{width:100%;min-height:48px;font-size:14px}
-}
-
 </head>
 <body>
 <div class="header-border-top"></div>
@@ -3322,86 +3297,4 @@ load();chip();dm();zm();
 @media(max-width:760px){.academy-header-inner{flex-wrap:wrap;padding:16px!important;gap:10px}.academy-brand{flex:1 1 150px;min-width:0}.academy-header-cta{display:none}.owner-chip{margin-left:0!important;flex:0 0 auto}}
 @media(max-width:600px){.nav-mobile-bar{gap:8px}.nav-mobile-logo{flex:0 0 auto;white-space:nowrap}}
 </style>
-
-<script>
-/* Build one complete message from all daily current-affairs cards */
-(function(){
-  function getDailyCurrentAffairsText(){
-    var section = document.getElementById('current-affairs');
-    if(!section) return 'BUCKLER ACADEMY – నేటి కరెంట్ అఫైర్స్';
-    var title = section.querySelector('.section-title');
-    var cards = section.querySelectorAll('.about-grid > .about-card');
-    var lines = [
-      '📰 BUCKLER ACADEMY',
-      title ? title.innerText.trim() : 'నేటి పూర్తి కరెంట్ అఫైర్స్',
-      'APPSC Group-2 | RRB NTPC | DSC SGT | DSC School Assistant',
-      'Your Shield to Success',
-      ''
-    ];
-    cards.forEach(function(card, index){
-      var heading = card.querySelector('h3');
-      if(!heading) return;
-      lines.push(heading.innerText.trim());
-      card.querySelectorAll('p').forEach(function(p){
-        var text = p.innerText.trim();
-        if(text) lines.push(text);
-      });
-      lines.push('');
-    });
-    lines.push('📚 మరిన్ని ఉచిత స్టడీ మెటీరియల్స్ కోసం:');
-    lines.push('https://bnachari-cloud.github.io/buckler-academy/');
-    lines.push('Learn Daily • Succeed Always!');
-    return lines.join('\n');
-  }
-
-  window.waShareAll = function(){
-    var message = getDailyCurrentAffairsText();
-    var shareData = {title:'BUCKLER ACADEMY – Daily Current Affairs', text:message};
-    if(navigator.share){
-      navigator.share(shareData).catch(function(err){
-        if(err && err.name === 'AbortError') return;
-        window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
-      });
-    } else {
-      window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
-    }
-  };
-
-  window.waCopyAll = function(){
-    var message = getDailyCurrentAffairsText();
-    var btn = document.getElementById('wa-copy-btn');
-    function success(){
-      if(btn){
-        var old = btn.innerText;
-        btn.innerText = '✅ కాపీ అయింది!';
-        btn.classList.add('copied');
-        setTimeout(function(){btn.innerText=old;btn.classList.remove('copied');},2200);
-      }
-    }
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(message).then(success).catch(function(){fallbackCopy(message,success);});
-    } else {
-      fallbackCopy(message,success);
-    }
-  };
-
-  function fallbackCopy(text, onSuccess){
-    var area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly','');
-    area.style.position='fixed';
-    area.style.left='-9999px';
-    document.body.appendChild(area);
-    area.select();
-    try{
-      if(document.execCommand('copy')) onSuccess();
-      else alert('కాపీ చేయడం సాధ్యపడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.');
-    }catch(e){
-      alert('కాపీ చేయడం సాధ్యపడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.');
-    }
-    document.body.removeChild(area);
-  }
-})();
-</script>
-
 </body></html>
